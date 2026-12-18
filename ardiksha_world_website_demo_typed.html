@@ -28,6 +28,9 @@ header {
   align-items: center;
   gap: 20px;
   flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 .brand {
   font-size: 1.4rem;
@@ -37,8 +40,20 @@ header {
 }
 .tag { font-size: .75rem; letter-spacing: 2px; margin-top: 5px; }
 nav { display: flex; gap: 15px; flex-wrap: wrap; }
-nav a { color: white; text-decoration: none; font-size: .9rem; }
-nav a:hover { color: var(--gold); }
+nav a { color: white; text-decoration: none; font-size: .9rem; padding: 6px 0; }
+nav a:hover, nav a.active { color: var(--gold); }
+.menu-button {
+  display: none;
+  border: 1px solid #ffffff55;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+section { scroll-margin-top: 90px; }
+html { scroll-behavior: smooth; }
 .hero {
   padding: 70px 6%;
   background: linear-gradient(135deg, #101b43, #315ca3);
@@ -88,6 +103,20 @@ section h2 { text-align: center; color: var(--navy); margin-top: 0; }
   border-radius: 16px;
   box-shadow: 0 6px 20px #15234a12;
   border: 1px solid #e8ebf3;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card:hover, .card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px #15234a22;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 .card .icon { font-size: 2rem; }
 .card h3 { color: var(--blue); margin: 12px 0 8px; }
@@ -106,6 +135,25 @@ footer {
   line-height: 1.7;
 }
 footer span { color: var(--gold); }
+@media (max-width: 720px) {
+  header { padding: 14px 5%; }
+  .menu-button { display: block; }
+  nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 8px;
+  }
+  nav.open { display: flex; }
+  nav a { padding: 10px 4px; border-top: 1px solid #ffffff18; }
+  .hero { padding: 55px 5%; }
+  section { scroll-margin-top: 125px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .card { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -114,7 +162,8 @@ footer span { color: var(--gold); }
     <div class="brand">♛ ARDIKSHA WORLD</div>
     <div class="tag">DREAM • PLAN • ACHIEVE</div>
   </div>
-  <nav>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation menu">☰</button>
+  <nav id="main-navigation" aria-label="Main navigation">
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#learn">Education</a>
@@ -133,11 +182,11 @@ footer span { color: var(--gold); }
   <a class="btn" href="#explore">Explore the World</a>
   <a class="btn" href="#about">Our Vision</a>
 </section>
-<section id="about">
+<section id="about" class="reveal">
   <h2>One World. Many Dreams.</h2>
   <p class="intro">Ardiksha World is a future-facing personal brand concept bringing education, creativity, fashion, business inspiration and lifestyle content together in one place.</p>
 </section>
-<section id="explore">
+<section id="explore" class="reveal">
   <h2>Explore Our World</h2>
   <div class="cards">
     <article class="card" id="learn">
@@ -172,11 +221,11 @@ footer span { color: var(--gold); }
     </article>
   </div>
 </section>
-<section class="banner">
+<section class="banner reveal">
   <h2>Dream Big. Build Step by Step.</h2>
   <p class="intro">A little progress every day can create something wonderful.</p>
 </section>
-<section id="contact">
+<section id="contact" class="reveal">
   <h2>Contact &amp; Connect</h2>
   <p class="intro">For future collaborations or enquiries, add a dedicated contact form or a public business email here. Avoid publishing private phone numbers or home addresses.</p>
 </section>
@@ -184,7 +233,62 @@ footer span { color: var(--gold); }
 <footer>
   <strong><span>ARDIKSHA WORLD</span></strong><br>
   Dream • Plan • Achieve<br>
-  © 2026 Ardiksha World · Website demo
+  © <span id="current-year">2026</span> Ardiksha World · Website demo
 </footer>
+<script>
+  const menuButton = document.querySelector(".menu-button");
+  const navigation = document.querySelector("#main-navigation");
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+  });
+
+  navigation.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navigation.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation menu");
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !navigation.classList.contains("open")) return;
+    navigation.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+    menuButton.focus();
+  });
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+  const navLinks = navigation.querySelectorAll("a");
+  const navTargets = Array.from(navLinks, (link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+  const sectionObserver = new IntersectionObserver((entries) => {
+    const visibleEntries = entries.filter((entry) => entry.isIntersecting);
+    const hashTarget = navTargets.find((target) => `#${target.id}` === location.hash);
+    const visibleEntry = visibleEntries.find((entry) => entry.target === hashTarget)
+      ?? visibleEntries.sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+    if (!visibleEntry) return;
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${visibleEntry.target.id}`);
+    });
+  }, { rootMargin: "-20% 0px -65%", threshold: [0.1, 0.25, 0.5] });
+
+  navTargets.forEach((target) => sectionObserver.observe(target));
+  document.querySelector("#current-year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
