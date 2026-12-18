@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ardiksha World | Dream • Plan • Achieve</title>
+<style>
+:root {
+  --navy: #101b43;
+  --blue: #244b91;
+  --gold: #d8b45a;
+  --cream: #fffaf0;
+  --ink: #17213a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f7f8fc;
+  color: var(--ink);
+}
+header {
+  background: linear-gradient(120deg, var(--navy), var(--blue));
+  color: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+.tag { font-size: .75rem; letter-spacing: 2px; margin-top: 5px; }
+nav { display: flex; gap: 15px; flex-wrap: wrap; }
+nav a { color: white; text-decoration: none; font-size: .9rem; }
+nav a:hover { color: var(--gold); }
+.hero {
+  padding: 70px 6%;
+  background: linear-gradient(135deg, #101b43, #315ca3);
+  color: white;
+  text-align: center;
+}
+.hero .mark {
+  font-size: 3rem;
+  color: var(--gold);
+  font-weight: 900;
+  border: 2px solid var(--gold);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+}
+.hero h1 {
+  font-size: clamp(2rem, 6vw, 3.8rem);
+  margin: 10px 0;
+  color: var(--gold);
+}
+.hero p { max-width: 650px; margin: 12px auto; line-height: 1.6; }
+.btn {
+  display: inline-block;
+  margin: 10px 6px;
+  padding: 12px 22px;
+  background: var(--gold);
+  color: var(--navy);
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+}
+section { padding: 45px 6%; }
+section h2 { text-align: center; color: var(--navy); margin-top: 0; }
+.intro { text-align: center; max-width: 750px; margin: auto; line-height: 1.7; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px #15234a12;
+  border: 1px solid #e8ebf3;
+}
+.card .icon { font-size: 2rem; }
+.card h3 { color: var(--blue); margin: 12px 0 8px; }
+.card p { line-height: 1.55; color: #566078; font-size: .95rem; }
+.banner {
+  background: var(--cream);
+  text-align: center;
+  border-top: 1px solid #f0e5c9;
+  border-bottom: 1px solid #f0e5c9;
+}
+footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 25px 6%;
+  line-height: 1.7;
+}
+footer span { color: var(--gold); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">♛ ARDIKSHA WORLD</div>
+    <div class="tag">DREAM • PLAN • ACHIEVE</div>
+  </div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#learn">Education</a>
+    <a href="#fashion">Fashion</a>
+    <a href="#creative">Portfolio</a>
+    <a href="#blog">Blog</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="mark">A</div>
+  <p>Welcome to</p>
+  <h1>ARDIKSHA WORLD</h1>
+  <p>A creative space for learning, style, ambition and new ideas. Explore, grow and turn your dreams into plans—one step at a time.</p>
+  <a class="btn" href="#explore">Explore the World</a>
+  <a class="btn" href="#about">Our Vision</a>
+</section>
+<section id="about">
+  <h2>One World. Many Dreams.</h2>
+  <p class="intro">Ardiksha World is a future-facing personal brand concept bringing education, creativity, fashion, business inspiration and lifestyle content together in one place.</p>
+</section>
+<section id="explore">
+  <h2>Explore Our World</h2>
+  <div class="cards">
+    <article class="card" id="learn">
+      <div class="icon">📚</div>
+      <h3>Education Hub</h3>
+      <p>Study notes, exam preparation, learning resources and practice quizzes. Start learning and keep improving.</p>
+    </article>
+    <article class="card" id="fashion">
+      <div class="icon">✨</div>
+      <h3>Fashion &amp; Lifestyle</h3>
+      <p>Style inspiration, fashion ideas and a space to introduce a future clothing or lifestyle brand.</p>
+    </article>
+    <article class="card" id="shop">
+      <div class="icon">🛍️</div>
+      <h3>Online Shop</h3>
+      <p>A showcase area for future products. Shopping and payment features can be added later with a suitable platform.</p>
+    </article>
+    <article class="card" id="creative">
+      <div class="icon">🎬</div>
+      <h3>Creative Portfolio</h3>
+      <p>Showcase acting, modelling, singing, design and other creative projects when you are ready.</p>
+    </article>
+    <article class="card" id="blog">
+      <div class="icon">📝</div>
+      <h3>Blog &amp; Knowledge</h3>
+      <p>Share articles, ideas, motivation, career learning and useful information with visitors.</p>
+    </article>
+    <article class="card">
+      <div class="icon">🌍</div>
+      <h3>Travel &amp; Dreams</h3>
+      <p>Travel inspiration, dream destinations, personal goals and stories from the journey ahead.</p>
+    </article>
+  </div>
+</section>
+<section class="banner">
+  <h2>Dream Big. Build Step by Step.</h2>
+  <p class="intro">A little progress every day can create something wonderful.</p>
+</section>
+<section id="contact">
+  <h2>Contact &amp; Connect</h2>
+  <p class="intro">For future collaborations or enquiries, add a dedicated contact form or a public business email here. Avoid publishing private phone numbers or home addresses.</p>
+</section>
+</main>
+<footer>
+  <strong><span>ARDIKSHA WORLD</span></strong><br>
+  Dream • Plan • Achieve<br>
+  © 2026 Ardiksha World · Website demo
+</footer>
+</body>
+</html>
